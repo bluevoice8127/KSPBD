@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Root & Body ── */
+:root {
+  --map-bg: #0a1628;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #050d1a;
+  color: #e2e8f0;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+#root {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0a1628; }
+::-webkit-scrollbar-thumb { background: #1c3454; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3b9eff; }
+
+/* ── Leaflet Dark Mode Overrides ── */
+.leaflet-container {
+  background: #060e1c !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+.leaflet-tile {
+  filter: brightness(0.65) saturate(0.4) hue-rotate(180deg);
+}
+
+.leaflet-popup-content-wrapper {
+  background: #0f1f38 !important;
+  color: #e2e8f0 !important;
+  border: 1px solid #1c3454 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5) !important;
+}
+
+.leaflet-popup-tip {
+  background: #0f1f38 !important;
+}
+
+.leaflet-popup-close-button {
+  color: #94a3b8 !important;
+}
+
+/* ── Custom Pole Markers ── */
+.pole-marker-live { background: #34c759; }
+.pole-marker-dark { background: #ff3b30; }
+.pole-marker-unknown { background: #475569; }
+.pole-marker-sensor-dead { background: #ffbe0b; }
+
+/* ── Glass Panel ── */
+.glass-panel {
+  background: rgba(10, 22, 40, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(59, 158, 255, 0.12);
+}
+
+/* ── Incident Card Hover ── */
+.incident-card {
+  transition: all 0.2s ease;
+  border-left: 3px solid transparent;
+}
+.incident-card:hover {
+  background: rgba(59, 158, 255, 0.06);
+  border-left-color: #3b9eff;
+  transform: translateX(2px);
+}
+.incident-card.selected {
+  background: rgba(59, 158, 255, 0.10);
+  border-left-color: #3b9eff;
+}
+
+/* ── Pulsing fault marker ── */
+@keyframes fault-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.7); }
+  70% { box-shadow: 0 0 0 12px rgba(255, 59, 48, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0); }
+}
+
+.fault-pulse {
+  animation: fault-pulse 2s infinite;
+}
+
+/* ── Status badge ── */
+.badge-detected  { background: rgba(255, 59, 48, 0.2);  color: #ff6b6b;  border: 1px solid rgba(255,59,48,0.3); }
+.badge-acknowledged { background: rgba(255, 190, 11, 0.2); color: #ffd166; border: 1px solid rgba(255,190,11,0.3); }
+.badge-crew_assigned { background: rgba(59, 158, 255, 0.2); color: #7ec8ff; border: 1px solid rgba(59,158,255,0.3); }
+.badge-resolved  { background: rgba(52, 199, 89, 0.2);  color: #6ee7b7;  border: 1px solid rgba(52,199,89,0.3); }
+.badge-verified  { background: rgba(52, 199, 89, 0.3);  color: #34c759;  border: 1px solid rgba(52,199,89,0.5); }
+
+/* ── Confidence bar gradient ── */
+.confidence-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #ff3b30, #ffbe0b 50%, #34c759);
+  position: relative;
+}
+
+/* ── Slide-in panel ── */
+.slide-panel {
+  animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0);   opacity: 1; }
+}
+
+/* ── Code/ID text ── */
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+/* ── Log entry ── */
+.log-entry {
+  animation: fadeInDown 0.2s ease-out;
+}
+
+@keyframes fadeInDown {
+  from { transform: translateY(-8px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* ── Tooltips ── */
+[data-tooltip] {
+  position: relative;
+  cursor: help;
+}
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #152843;
+  color: #cbd5e1;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  border: 1px solid #1c3454;
+  z-index: 1000;
+}
+[data-tooltip]:hover::after { opacity: 1; }
