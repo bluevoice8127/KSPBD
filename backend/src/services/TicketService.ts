@@ -45,7 +45,7 @@ export class TicketService {
     toState: IncidentState,
     changedBy = 'operator',
     reason?: string
-  ): Promise<{ ok: boolean; error?: string; incident?: Record<string, unknown> }> {
+  ): Promise<{ ok: boolean; error?: string; incident?: Record<string, unknown> | null }> {
     const { rows } = await pool.query(
       'SELECT id, state, affected_pole_ids FROM incidents WHERE id = $1',
       [incidentId]
